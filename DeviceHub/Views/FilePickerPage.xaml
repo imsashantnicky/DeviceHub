@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DeviceHub.Views.FilePickerPage"
+    Title="File Picker"
+    BackgroundColor="#F8FAFC">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="File Picker" FontSize="26" FontAttributes="Bold" />
+            <Label Text="Selected files are copied into DeviceHub's private app storage." FontSize="14" TextColor="#64748B" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Button Grid.Row="0" Grid.Column="0" Text="Pick One File" Command="{Binding PickSingleCommand}" />
+                <Button Grid.Row="0" Grid.Column="1" Text="Pick Multiple" Command="{Binding PickMultipleCommand}" />
+                <Button Grid.Row="1" Grid.Column="0" Text="Pick PDF" Command="{Binding PickPdfCommand}" />
+                <Button Grid.Row="1" Grid.Column="1" Text="Pick Image" Command="{Binding PickImageCommand}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="Pick Text File" Command="{Binding PickTextCommand}" />
+                <Button Grid.Column="1" Text="Pick Multiple PDFs" Command="{Binding PickMultiplePdfsCommand}" />
+            </Grid>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#2563EB" />
+            <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="#475569" />
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Imported files" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Clear list" FontSize="12" Command="{Binding ClearListCommand}" />
+            </Grid>
+            <CollectionView ItemsSource="{Binding Files}" EmptyView="No files imported yet." HeightRequest="360">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="12" Margin="0,4" Stroke="#D5DEE5" StrokeThickness="1">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding FileName}" FontAttributes="Bold" LineBreakMode="MiddleTruncation" />
+                                <Label Text="{Binding TypeDisplay}" FontSize="12" TextColor="#64748B" />
+                                <Label Text="{Binding SizeDisplay}" FontSize="12" />
+                                <Label Text="{Binding SavedPath}" FontSize="10" TextColor="#64748B" LineBreakMode="MiddleTruncation" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

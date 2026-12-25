@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:DeviceHub.ViewModels"
+    x:Class="DeviceHub.Views.CameraPage"
+    x:DataType="vm:CameraViewModel"
+    Title="Camera"
+    BackgroundColor="#F8FAFC">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+            <Label
+                Text="Camera Integration"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#2563EB" />
+            <Label
+                Text="Capture a photo using the device camera and preview it here."
+                FontSize="14"
+                TextColor="#64748B" />
+            <Border Padding="14" Stroke="#E2E8F0" BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Camera availability"
+                        FontAttributes="Bold"
+                        FontSize="15" />
+                    <Label
+                        Text="{Binding IsCameraSupported}"
+                        FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+            <Button
+                Text="Capture Photo"
+                Command="{Binding CapturePhotoCommand}" />
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="#2563EB" />
+            <Label
+                Text="{Binding StatusMessage}"
+                FontSize="13"
+                TextColor="#475569" />
+            <Border
+                Padding="10"
+                Stroke="#E2E8F0"
+                BackgroundColor="White"
+                IsVisible="{Binding HasPhoto}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Captured photo preview"
+                        FontAttributes="Bold"
+                        FontSize="16" />
+                    <Image
+                        Source="{Binding PhotoPreview}"
+                        HeightRequest="280"
+                        Aspect="AspectFit" />
+                    <Label
+                        Text="{Binding PhotoFileName}"
+                        FontSize="12"
+                        TextColor="#64748B" />
+                    <Button
+                        Text="Clear Preview"
+                        Command="{Binding ClearPhotoCommand}"
+                        BackgroundColor="#DC2626" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

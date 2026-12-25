@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:DeviceHub.ViewModels"
+    x:Class="DeviceHub.Views.HomePage"
+    x:DataType="vm:HomeViewModel"
+    Title="Home"
+    BackgroundColor="#F8FAFC">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+            <Label
+                Text="{Binding PageTitle}"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="#2563EB" />
+            <Label
+                Text="{Binding Description}"
+                FontSize="15"
+                TextColor="#64748B" />
+            <BoxView HeightRequest="1" Color="#E2E8F0" />
+            <Label
+                Text="MVVM Learning"
+                FontSize="21"
+                FontAttributes="Bold" />
+            <Border
+                Padding="18"
+                Stroke="#E2E8F0"
+                StrokeThickness="1"
+                BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="12">
+                    <Label
+                        Text="Data Binding Demonstration"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+                    <Label
+                        Text="Explore observable properties, commands and ViewModel communication."
+                        FontSize="14"
+                        TextColor="#64748B" />
+                    <Button
+                        Text="Open MVVM Demo"
+                        Command="{Binding OpenBindingDemoCommand}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border
+                Padding="18"
+                Stroke="#E2E8F0"
+                StrokeThickness="1"
+                BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Camera Integration"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+                    <Label
+                        Text="Capture and preview a photo using the device camera."
+                        FontSize="14"
+                        TextColor="#64748B" />
+                    <Button
+                        Text="Open Camera"
+                        Command="{Binding OpenCameraCommand}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Padding="18" Stroke="#E2E8F0" StrokeThickness="1" BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="GPS and Location" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Get coordinates and monitor foreground location updates." FontSize="14" TextColor="#64748B" />
+                    <Button Text="Open Location" Command="{Binding OpenLocationCommand}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Padding="18" Stroke="#E2E8F0" StrokeThickness="1" BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="File Picker" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Select documents and copy them into private app storage." FontSize="14" TextColor="#64748B" />
+                    <Button Text="Open File Picker" Command="{Binding OpenFilePickerCommand}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Padding="18" Stroke="#E2E8F0" StrokeThickness="1" BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Barcode and QR Scanner" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Scan supported barcodes with the live camera on Android and Apple platforms." FontSize="14" TextColor="#64748B" />
+                    <Button Text="Open Scanner" Command="{Binding OpenBarcodeScannerCommand}" />
+                </VerticalStackLayout>
+            </Border>
+            <Label
+                Text="More Device Features"
+                FontSize="21"
+                FontAttributes="Bold" />
+            <Border Padding="16" BackgroundColor="White" Stroke="#E2E8F0">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Push Notifications" />
+                    <Label Text="Sensors, connectivity and battery" />
+                    <Label
+                        Text="Additional capabilities will be added in later stages."
+                        FontSize="12"
+                        TextColor="#64748B" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

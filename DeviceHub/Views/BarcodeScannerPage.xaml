@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DeviceHub.Views.BarcodeScannerPage"
+    Title="Barcode Scanner"
+    BackgroundColor="#F8FAFC">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="Barcode &amp; QR Scanner" FontSize="24" FontAttributes="Bold" />
+            <Label Text="Scan using the live camera or select an existing image." FontSize="13" TextColor="#64748B" />
+            <Label Text="1. Live Camera Scanner" FontSize="18" FontAttributes="Bold" />
+            <Border Stroke="#9AAAB5" StrokeThickness="1" HeightRequest="250">
+                <Grid x:Name="ScannerHost" />
+            </Border>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Text="Start Scanner" Command="{Binding StartScanningCommand}" IsEnabled="{Binding IsScannerSupported}" />
+                <Button Grid.Column="1" Text="Stop Scanner" Command="{Binding StopScanningCommand}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Text="Toggle Torch" Command="{Binding ToggleTorchCommand}" IsEnabled="{Binding IsScannerSupported}" />
+                <Button Grid.Column="1" Text="Flip Camera" Command="{Binding FlipCameraCommand}" IsEnabled="{Binding IsScannerSupported}" />
+            </Grid>
+            <BoxView HeightRequest="1" Color="#D5DEE5" />
+            <Label Text="2. Scan From Image" FontSize="18" FontAttributes="Bold" />
+            <Button Text="Choose Barcode Image" Command="{Binding PickAndScanImageCommand}" />
+            <ActivityIndicator IsRunning="{Binding IsProcessingImage}" IsVisible="{Binding IsProcessingImage}" Color="#2563EB" />
+            <Label Text="{Binding SelectedImageName}" FontSize="12" TextColor="#64748B" />
+            <Border IsVisible="{Binding HasSelectedImage}" Stroke="#D5DEE5" Padding="8" BackgroundColor="White">
+                <VerticalStackLayout Spacing="8">
+                    <Image Source="{Binding SelectedImagePreview}" HeightRequest="200" Aspect="AspectFit" />
+                    <Button Text="Clear Image Preview" Command="{Binding ClearSelectedImageCommand}" BackgroundColor="#DC2626" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="{Binding StatusMessage}" FontSize="13" TextColor="#475569" />
+            <BoxView HeightRequest="1" Color="#D5DEE5" />
+            <Label Text="Latest Scanned Result" FontSize="18" FontAttributes="Bold" />
+            <Border Padding="12" Stroke="#9AAAB5">
+                <Label Text="{Binding LatestValue}" LineBreakMode="CharacterWrap" />
+            </Border>
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Scan History" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Clear History" FontSize="12" Command="{Binding ClearResultsCommand}" />
+            </Grid>
+            <CollectionView ItemsSource="{Binding Results}" EmptyView="No saved scans yet." HeightRequest="340" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="0,4" Stroke="#D5DEE5">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding Format}" FontAttributes="Bold" />
+                                <Label Text="{Binding Preview}" LineBreakMode="CharacterWrap" />
+                                <Label Text="{Binding Source}" FontSize="12" TextColor="#475569" />
+                                <Label Text="{Binding FileName}" FontSize="11" TextColor="#64748B" />
+                                <Label Text="{Binding ScannedAtDisplay}" FontSize="11" TextColor="#64748B" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
